@@ -1,0 +1,39 @@
+* Open-loop switching power stage with the input network. Parameters come from run_sims.py.
+* Ideal switches with on-resistance plus body diodes: no switching loss, no ringing.
+.include params.inc
+Vsrc s0 0 {VIN}
+Rcab s0 s1 {RCAB}
+Lcab s1 inb {LCAB} ic={DUTY*IOUT}
+Lf   inb inf {LF} ic={DUTY*IOUT}
+Rf   inf in {RF}
+Rdf  inb in {RDF}
+Cbk  inb bk {CBULK} ic={VIN}
+Vbk  bk bk1 0
+Rbk  bk1 0 {RBULK}
+* C22, the 8 V regulator's input capacitor, sits next to the electrolytic
+Chk  inb hk {CHK} ic={VIN}
+Rhk  hk 0 {RHK}
+Cci  in ci {CCI} ic={VIN}
+Rci  ci 0 {RCI}
+Vgh  gh 0 PULSE(0 1 0 5n 5n {DUTY*TS-5n} {TS})
+Vgl  gl 0 PULSE(1 0 {-TDEAD} 5n 5n {DUTY*TS+2*TDEAD-5n} {TS})
+Shi  in sw gh 0 SWM
+Slo  sw 0  gl 0 SWM
+Dhi  sw in DB
+Dlo  0  sw DB
+.model SWM SW(Ron={RDS} Roff=1Meg Vt=0.5 Vh=0.1)
+.model DB  D(Is=1e-9 N=1.2 Rs=5m)
+L1   sw a {L} ic={IOUT}
+Rdcr a out {RS-RDS}
+Cb   out b {CB} ic={VOUT}
+Rb   b 0 {RB}
+Cc   out c {CC} ic={VOUT}
+Rc   c 0 {RC}
+Rl   out 0 {VOUT/IOUT}
+.options method=gear reltol=1e-4
+.control
+tran 4n 1.5m 1.46m 4n uic
+wrdata power_stage.dat v(out) i(L1) v(in) i(Vbk)
+quit
+.endc
+.end

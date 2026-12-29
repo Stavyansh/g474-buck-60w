@@ -1,0 +1,39 @@
+* Load step: averaged buck with the quantised 3p3z compensator, closed loop.
+* The z^-1 delay lines alone would give the integrator infinite gain again at the control rate, which a
+* sampled controller does not have. An 8-point average over one control step removes it; its mean delay
+* (7/16 of a step) is taken out of the remaining delay, so the total delay is unchanged.
+.include params.inc
+.include dly.inc
+Eerr e0 0 VALUE={VOUT*HDIV/VREF - V(out)*HDIV/VREF}
+X1 e0 e1 dly td={TC}
+X2 e1 e2 dly td={TC}
+X3 e2 e3 dly td={TC}
+Ey y0 0 VALUE={B0*V(e0)+B1*V(e1)+B2*V(e2)+B3*V(e3)+A0*V(y1)+A1*V(y2)+A2*V(y3)}
+X4 y0 y1 dly td={TC}
+X5 y1 y2 dly td={TC}
+X6 y2 y3 dly td={TC}
+Xa1 y0 m1 dly td={TC/8}
+Xa2 m1 m2 dly td={TC/8}
+Xa3 m2 m3 dly td={TC/8}
+Xa4 m3 m4 dly td={TC/8}
+Xa5 m4 m5 dly td={TC/8}
+Xa6 m5 m6 dly td={TC/8}
+Xa7 m6 m7 dly td={TC/8}
+Em ym 0 VALUE={(V(y0)+V(m1)+V(m2)+V(m3)+V(m4)+V(m5)+V(m6)+V(m7))/8}
+X7 ym d dly td={DELAY+TS/2-TC*7/16}
+Esw sw 0 VALUE={VNOM*KPWM*V(d)}
+Rs  sw x {RS}
+L1  x out {L}
+Cb  out b {CB}
+Rb  b 0 {RB}
+Cc  out c {CC}
+Rc  c 0 {RC}
+Rl  out 0 {VOUT/I0}
+Istep out 0 PULSE(0 {DI} 1m 1u 1u 1 2)
+.options reltol=1e-5
+.control
+tran 0.5u 3m 0 0.5u
+wrdata loop_step.dat v(out) v(d)
+quit
+.endc
+.end

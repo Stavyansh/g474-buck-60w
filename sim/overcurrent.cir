@@ -1,0 +1,44 @@
+* 28 V in, full load, then the output is shorted and the duty jumps to its maximum: how high does the
+* inductor current get? Short at 8 us, at the start of an on-time.
+* Ideal switches. The inductor follows its datasheet L vs. I chart through the flux table in bl.inc.
+.include params.inc
+.model SW SW(Ron={RDS} Roff=1Meg Vt=0.5 Vh=0.1)
+.model DB D(Is=1e-9 N=1.2 Rs=5m)
+Vin  in 0 {VIN}
+V1   p1 0 PULSE(0 1 0 10n 10n {DUTY*TS} {TS})
+V2   p2 0 PULSE(0 1 8u 10n 10n {DMAX*TS} {TS})
+Bp   p 0 V = (time < 8u) ? v(p1) : v(p2)
+* sense amplifier bandwidth, RC filter at the pin, then the comparator
+Bs   s0 0 V = v(im)
+Rs1  s0 s1 1k
+Cs1  s1 0 {1/(6.2832*BWSENSE*1k)} ic={I0}
+Es2  s2 0 s1 0 1
+Rs2  s2 f 100
+Cs2  f 0 100p ic={I0}
+* the latch: v(q) goes high once the measured current passes the trip level, then holds itself
+Bset 0 q I = (v(f) > {TRIP} || v(q) > 0.5) ? 1m : 0
+Cq   q 0 10p ic=0
+Dq   q lim DB
+Vlim lim 0 1
+Tq   q 0 qd 0 Z0=1Meg TD={TOFF}
+Rqd  qd 0 1Meg
+Bhs  hs 0 V = (v(p) > 0.5 && v(qd) < 0.2) ? 1 : 0
+Bls  ls 0 V = (v(p) < 0.5 && v(qd) < 0.2) ? 1 : 0
+S1   in sw hs 0 SW
+S2   sw 0 ls 0 SW
+D2   0 sw DB
+.include bl.inc
+RL   a out {RS-RDS}
+Cout out og {CB} ic={VOUT}
+Resr og 0 {RB}
+Rload out 0 {VOUT/IOUT}
+Vs   sc 0 PULSE(0 1 8u 10n 10n 1 2)
+S3   out 0 sc 0 SWS
+.model SWS SW(Ron=5m Roff=1Meg Vt=0.5 Vh=0.1)
+.options method=gear reltol=1e-3
+.control
+tran 5n 30u 0 5n uic
+wrdata overcurrent.dat v(im) v(f) v(qd)
+quit
+.endc
+.end

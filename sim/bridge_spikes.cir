@@ -1,0 +1,43 @@
+* Switch-node spikes with board wiring inductance LLOOP between the input ceramics and the bridge.
+* Package inductances are estimates. Gate driver: MP1907A output resistances, limited to the peak currents its
+* datasheet gives for 4.5, 12 and 16 V, interpolated to 8 V. The low gate is reported behind the
+* MOSFET's own 0.85 ohm, which is what the channel really sees.
+.include params.inc
+.include fet.inc
+Vin src 0 {VIN}
+Lsrc src c0 50n
+Rsrc c0 c 50m
+Cin c ci {CCI} ic={VIN}
+Rci ci 0 {RCI}
+LL  c d {LLOOP}
+RLL c d {RDAMP}
+Ldh d d1 {0.3n*PKG}
+M1  d1 g1 s1 M
+Lsh s1 sw {0.4n*PKG}
+Ldl sw d2 {0.3n*PKG}
+Vm2 g2 gi2 0
+M2  d2 gi2 s2 M
+Lsl s2 0 {0.4n*PKG}
+V1  h1 sw PULSE(0 {VDRV-0.7} 1u 5n 5n {TON} 4u)
+V2  h2 0  PULSE({VDRV} 0 {1u-TDEAD} 5n 5n {TON+2*TDEAD} 4u)
+Rgh g0 g1 {RGH+10m}
+* sH, sL: 1 while the driver output is high, 0 while low; smooth, because a hard switch fails to converge
+BsH sH 0 V=0.5+0.5*tanh(2*(V(h1)-V(sw)-3.5))
+BsL sL 0 V=0.5+0.5*tanh(2*(V(h2)-4))
+Bg1 h1 g0 I=({IDN}+({IUP}-{IDN})*V(sH))*tanh((V(h1)-V(g0))/({RDN*IDN}+({RUP*IUP}-{RDN*IDN})*V(sH)))
+Bg2 h2 g2 I=({IDN}+({IUP}-{IDN})*V(sL))*tanh((V(h2)-V(g2))/({RDN*IDN}+({RUP*IUP}-{RDN*IDN})*V(sL)))
+* snubber's own parts and wiring, calculated from the layout
+Lsn sw y0 {LSN}
+Rsn y0 y {RSN}
+Csn y 0 {CSN}
+* load current ramps in first: starting at 10 A in one instant does not converge
+I1  sw 0 PWL(0 0 200n {IOUT})
+L1  sw out {L} ic=0
+Vout out 0 {VOUT}
+.options method=gear reltol=1e-3
+.control
+tran 0.2n 4.9u 0 0.2n uic
+wrdata bridge_spikes.dat v(d2,s2) v(d1,s1) v(g2,s2)-0.85*i(Vm2) i(LL)
+quit
+.endc
+.end

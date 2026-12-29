@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "g474-buck-60w")(type "KiCad")(uri "${KIPRJMOD}/g474-buck-60w.pretty")(options "")(descr "Footprints from datasheet land patterns"))
+)

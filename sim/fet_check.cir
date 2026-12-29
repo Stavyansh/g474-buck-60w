@@ -1,0 +1,15 @@
+* Does the approximate MOSFET model have the datasheet's gate charge? 30 V, 3 ohm load (10 A), constant gate current.
+.include params.inc
+.include fet.inc
+Vdd dd 0 30
+Rl  dd d 3
+M1  d g 0 M
+Ig  0 g PULSE(0 10m 10n 1n 1n 1 2)
+Rg0 g 0 1Meg
+.options method=gear reltol=1e-3
+.control
+tran 1n 5u
+wrdata fet_check.dat v(g) v(d)
+quit
+.endc
+.end

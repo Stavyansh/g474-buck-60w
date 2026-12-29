@@ -1,0 +1,23 @@
+* A live 28 V supply is plugged in through 1 m of cable. Ceramics lose capacitance as they charge.
+.include params.inc
+Vs  s0 0 PULSE(0 {VIN} 10u 1u 1u 1 2)
+Rc  s0 s1 {RCAB+RFUSE}
+Lc  s1 inb {LCAB}
+Lf  inb inf {LF}
+Rf  inf in {RF}
+Rdf inb in {RDF}
+Cbk inb bk {CBULK}
+Rbk bk 0 {RBULK}
+Chk inb hk {CHK}
+Rhk hk 0 {RHK}
+.include cer.inc
+Rci ci 0 {RCI}
+* the TVS sits on the bridge side of the filter inductor
+Btv in 0 I = (v(in)-{VBR}+sqrt((v(in)-{VBR})^2+0.01))/2/{RTVS}
+.options method=gear reltol=1e-4
+.control
+tran 20n 400u 0 20n
+wrdata hotplug.dat v(inb) i(Lc) v(in)
+quit
+.endc
+.end

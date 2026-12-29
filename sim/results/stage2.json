@@ -1,0 +1,367 @@
+{
+ "evidence": "simulated",
+ "checks": [
+  {
+   "name": "Worst output ripple (28 -> 3.3 V)",
+   "value": 0.3306936363636417,
+   "limit": "<= 1",
+   "unit": "% p-p",
+   "ok": true
+  },
+  {
+   "name": "Inductor ripple against the formula, worst point",
+   "value": 5.337720509139965,
+   "limit": "+/-10",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Input electrolytic ripple current, rated or half ESR (28 -> 6.0 V)",
+   "value": 0.2901370998803599,
+   "limit": "<= 0.45",
+   "unit": "A rms",
+   "ok": true
+  },
+  {
+   "name": "MOSFET spike, 4-layer loop 1.5 nH, 8.2 ohm gate, snubber",
+   "value": 40.0639633,
+   "limit": "<= 48",
+   "unit": "V",
+   "ok": true
+  },
+  {
+   "name": "Same, worst of 16 cases with other estimates (1.5 nH, all the bad ones at once)",
+   "value": 47.1919536,
+   "limit": "<= 48",
+   "unit": "V",
+   "ok": true
+  },
+  {
+   "name": "Peak current into a shorted output, 28 V in, 80 % duty, inductor -20 %",
+   "value": 22.1688142,
+   "limit": "<= 25",
+   "unit": "A",
+   "ok": true
+  },
+  {
+   "name": "Highest normal peak current, load steps and 20 % low parts",
+   "value": 14.400058578351867,
+   "limit": "< 14.9, the lowest trip level",
+   "unit": "A",
+   "ok": true
+  },
+  {
+   "name": "Plug-in peak at the 8 V supply chip, worst cable",
+   "value": 33.7101729,
+   "limit": "<= 40",
+   "unit": "V",
+   "ok": true
+  },
+  {
+   "name": "Plug-in peak at the bridge, worst cable",
+   "value": 42.7269542,
+   "limit": "<= 48",
+   "unit": "V",
+   "ok": true
+  },
+  {
+   "name": "Plug-in surge, share of the fuse's melting I2t",
+   "value": 8.48651559647467,
+   "limit": "<= 25",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Input filter impedance against the converter's input resistance",
+   "value": 19.077179814181747,
+   "limit": "<= 33",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Crossover 24 -> 5 V, ngspice",
+   "value": 4199.499459687716,
+   "limit": "within 5 % of Python (4199)",
+   "unit": "Hz",
+   "ok": true
+  },
+  {
+   "name": "Phase margin 24 -> 5 V, ngspice",
+   "value": 70.08618032721243,
+   "limit": ">= 50",
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "name": "Gain margin 24 -> 5 V, ngspice",
+   "value": 17.038838622408424,
+   "limit": ">= 10",
+   "unit": "dB",
+   "ok": true
+  },
+  {
+   "name": "Crossover, sine sweep on the switching model",
+   "value": 4223.410750669335,
+   "limit": "within 5 % of Python",
+   "unit": "Hz",
+   "ok": true
+  },
+  {
+   "name": "Phase margin, sine sweep on the switching model",
+   "value": 70.19700191042669,
+   "limit": "within 5 deg of Python (70)",
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "name": "Worst phase margin over 1944 tolerance cases, 3 % gain error, ADC filter",
+   "value": 52.737761175891066,
+   "limit": ">= 45",
+   "unit": "deg",
+   "ok": true
+  },
+  {
+   "name": "Worst gain margin over 1944 tolerance cases, 3 % gain error, ADC filter",
+   "value": 10.257912116175468,
+   "limit": ">= 10",
+   "unit": "dB",
+   "ok": true
+  },
+  {
+   "name": "Worst half-to-full load step (24 -> 3.3 V)",
+   "value": 3.845345913888931,
+   "limit": "<= 5",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Worst full-to-half load step (28 -> 3.3 V)",
+   "value": 3.2085428224271815,
+   "limit": "<= 5",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Worst settling to 1 % (18 -> 3.3 V)",
+   "value": 224.0,
+   "limit": "<= 500",
+   "unit": "us",
+   "ok": true
+  },
+  {
+   "name": "Load step 24 -> 5 V, ngspice against switching model",
+   "value": 110.3490899999997,
+   "limit": "within 15 % of 122",
+   "unit": "mV",
+   "ok": true
+  },
+  {
+   "name": "Input step 18 -> 28 V, worst output",
+   "value": 1.9220929571015215,
+   "limit": "<= 3",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Overshoot after a 3.3 -> 12 V ramp in 10 ms",
+   "value": -0.051059076195547615,
+   "limit": "<= 2",
+   "unit": "%",
+   "ok": true
+  },
+  {
+   "name": "Worst DC error of the true average, ideal dividers and reference",
+   "value": 0.2829415007951308,
+   "limit": "<= 1",
+   "unit": "%",
+   "ok": true
+  }
+ ],
+ "adc_noise_lsb_assumed": 1.5,
+ "spikes": [
+  {
+   "ll": 1.5,
+   "rg": 0.0,
+   "snub": false,
+   "vlo": 81.2419871,
+   "vhi": 37.1176337,
+   "kick": 2.03012889,
+   "phs": 0.5108384810353528
+  },
+  {
+   "ll": 1.5,
+   "rg": 0.0,
+   "snub": true,
+   "vlo": 54.6162636,
+   "vhi": 33.4142052,
+   "kick": 1.70071641,
+   "phs": 0.5285542508203127
+  },
+  {
+   "ll": 1.5,
+   "rg": 8.2,
+   "snub": false,
+   "vlo": 59.3751649,
+   "vhi": 34.4194501,
+   "kick": 1.91478793,
+   "phs": 1.2068505830595082
+  },
+  {
+   "ll": 1.5,
+   "rg": 8.2,
+   "snub": true,
+   "vlo": 40.0639633,
+   "vhi": 31.7430423,
+   "kick": 1.6018709,
+   "phs": 1.090520821279747
+  },
+  {
+   "ll": 3.0,
+   "rg": 0.0,
+   "snub": false,
+   "vlo": 88.9558419,
+   "vhi": 41.0537647,
+   "kick": 2.16038329,
+   "phs": 0.43110686128005027
+  },
+  {
+   "ll": 3.0,
+   "rg": 0.0,
+   "snub": true,
+   "vlo": 50.0682621,
+   "vhi": 36.6789577,
+   "kick": 1.73862792,
+   "phs": 0.4217329193174159
+  },
+  {
+   "ll": 3.0,
+   "rg": 8.2,
+   "snub": false,
+   "vlo": 70.624079,
+   "vhi": 36.9308211,
+   "kick": 1.97693147,
+   "phs": 1.1488996094176809
+  },
+  {
+   "ll": 3.0,
+   "rg": 8.2,
+   "snub": true,
+   "vlo": 41.6789497,
+   "vhi": 32.9091774,
+   "kick": 1.5735808,
+   "phs": 0.9809401808589728
+  },
+  {
+   "ll": 4.77,
+   "rg": 0.0,
+   "snub": false,
+   "vlo": 91.2426315,
+   "vhi": 45.5698876,
+   "kick": 2.11262237,
+   "phs": 0.39939488166328746
+  },
+  {
+   "ll": 4.77,
+   "rg": 0.0,
+   "snub": true,
+   "vlo": 47.4803663,
+   "vhi": 38.5440727,
+   "kick": 1.62788402,
+   "phs": 0.3778505438330639
+  },
+  {
+   "ll": 4.77,
+   "rg": 8.2,
+   "snub": false,
+   "vlo": 77.3220679,
+   "vhi": 39.6361634,
+   "kick": 1.92507195,
+   "phs": 1.1172075595782178
+  },
+  {
+   "ll": 4.77,
+   "rg": 8.2,
+   "snub": true,
+   "vlo": 42.9929866,
+   "vhi": 34.1709371,
+   "kick": 1.46697915,
+   "phs": 0.8973696863660514
+  },
+  {
+   "ll": 8.0,
+   "rg": 0.0,
+   "snub": false,
+   "vlo": 91.0399578,
+   "vhi": 53.8687518,
+   "kick": 1.8994084,
+   "phs": 0.40106712248385845
+  },
+  {
+   "ll": 8.0,
+   "rg": 0.0,
+   "snub": true,
+   "vlo": 45.9212655,
+   "vhi": 41.6597233,
+   "kick": 1.38443807,
+   "phs": 0.36072058829948284
+  },
+  {
+   "ll": 8.0,
+   "rg": 8.2,
+   "snub": false,
+   "vlo": 81.7885252,
+   "vhi": 44.0266039,
+   "kick": 1.74214433,
+   "phs": 1.1115293854655472
+  },
+  {
+   "ll": 8.0,
+   "rg": 8.2,
+   "snub": true,
+   "vlo": 43.044979,
+   "vhi": 36.5775114,
+   "kick": 1.27454421,
+   "phs": 0.829354507754825
+  },
+  {
+   "ll": 12.0,
+   "rg": 0.0,
+   "snub": false,
+   "vlo": 88.145063,
+   "vhi": 63.9264584,
+   "kick": 1.63198174,
+   "phs": 0.44156570035998083
+  },
+  {
+   "ll": 12.0,
+   "rg": 0.0,
+   "snub": true,
+   "vlo": 46.6986043,
+   "vhi": 51.5090427,
+   "kick": 1.16204234,
+   "phs": 0.38524130606236034
+  },
+  {
+   "ll": 12.0,
+   "rg": 8.2,
+   "snub": false,
+   "vlo": 82.5269375,
+   "vhi": 48.9672047,
+   "kick": 1.54143966,
+   "phs": 1.152711621216397
+  },
+  {
+   "ll": 12.0,
+   "rg": 8.2,
+   "snub": true,
+   "vlo": 45.6747959,
+   "vhi": 39.8905143,
+   "kick": 1.09314651,
+   "phs": 0.821275854551068
+  }
+ ],
+ "wander_mV_rms": {
+  "hrtim": 1.8562961869472736,
+  "timer": 2.144768762934194
+ }
+}

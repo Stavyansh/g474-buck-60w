@@ -1,0 +1,12 @@
+__pycache__/
+.omc/
+sim/results/*.dat
+firmware/build/
+
+# KiCad working files
+*-backups/
+.history/
+fp-info-cache
+*.kicad_prl
+*.lck
+~*
