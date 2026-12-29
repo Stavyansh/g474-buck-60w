@@ -10,6 +10,15 @@ Adjustable 60 W buck converter on a 4-layer PCB, controlled by an STM32G474.
 | Current | up to 10 A, capped at 60 W |
 | Switching | 250 kHz, one phase, synchronous |
 
+## Two versions
+
+| Branch | Board | Best for |
+|---|---|---|
+| [`main`](https://github.com/Stavyansh/g474-buck-60w/tree/main) | 90 x 58 mm, parts on top | first build: cooler, easier to probe |
+| [`mini`](https://github.com/Stavyansh/g474-buck-60w/tree/mini) | 62 x 46 mm, parts on both sides | small size, with a heatsink and a fan |
+
+Same circuit, parts and firmware.
+
 ## Schematic
 
 KiCad 10 project: `hardware/g474-buck-60w.kicad_pro`. Four pages, 104 parts: overview, power stage, supplies and USB, controller. The electrical rules check is clean. [All pages as PDF](hardware/schematic.pdf)
@@ -18,9 +27,11 @@ KiCad 10 project: `hardware/g474-buck-60w.kicad_pro`. Four pages, 104 parts: ove
 
 ## Board
 
-![Board render](hardware/board.png)
+![Board in 3D](hardware/board-3d.png)
 
-*KiCad render. The MOSFETs, driver, inductors, shunt and terminals appear as bare pads because they have no 3D model attached.*
+*KiCad render. The MOSFETs, driver, inductors, shunt and terminals use the closest bodies in KiCad's library, scaled to size, so the real parts look a little different.*
+
+[Top view](hardware/board.png) · [Back view](hardware/board-back.png)
 
 90 x 58 mm, 4 layers, 1 oz copper, all parts on top. The design rules check is clean and nothing is unrouted. The connections were also rebuilt from the finished Gerber and drill files and match the schematic.
 
@@ -72,6 +83,20 @@ Limits are in `sim/design.py` (`SPEC`). They were set before the first run, exce
 
 **Output accuracy (calculated):** about 0.8 % likely at 3.3 V with one calibration per board, 1.6 % if every part is at its datasheet limit.
 
+## Layout simulations
+
+`sim/layout/run_all.sh` analyses the board file itself. Results are in `sim/layout/results`. They are models, not measurements.
+
+| | This board |
+|---|---|
+| Noise on the input cable, 28 V to 5 V at 10 A | 85 dBuV at 250 kHz |
+| Cable current at 30 MHz, same load | 1.7 uA |
+| Copper loss, 24 V to 5 V at 10 A | 0.20 W |
+| Current before the 95 C trip, 28 V to 5 V, 30 C room: no cooling / 25 mm heatsink / fan | 7.7 / 10 / 10 A |
+
+The noise on the input cable is about 34 dB above the CISPR 32 class B average limit, which applies to mains ports. The small, damped input filter causes it. For quiet supplies, add a filter in the input cable.
+Not modelled: stray field of the inductors, the 8 V supply, USB and debug cables.
+
 ## Firmware
 
 C, no operating system, in `firmware/`. The control loop runs every 8 us in an interrupt. Everything that makes decisions (`control.c`, `supply.c`, `console.c`) also builds on a PC; only `hw.c` touches the chip.
@@ -80,6 +105,8 @@ C, no operating system, in `firmware/`. The control loop runs every 8 us in an i
 - Hardware trips for overcurrent and overvoltage that do not need the processor
 - Software trips for input range, temperature, overload, bad sensors, wrong reference and a broken feedback path
 - Serial console at 115200 baud (`help` lists the commands), bench mode with low limits, two-point calibration, and a record of the last 2 ms before a fault
+
+The compiled program is in `firmware/release`. The test output is in `firmware/test/results.txt`.
 
 ```
 cd firmware
@@ -99,9 +126,10 @@ The tests were checked too: 28 bugs were put into the firmware on purpose, one a
 python3 sim/run_sims.py       # all simulations and checks, about 10 s
 python3 sim/power_budget.py   # loss estimate, hand formulas
 python3 sim/accuracy.py       # output-voltage and current-trip error, from datasheet limits
+sh sim/layout/run_all.sh      # noise, heat and copper loss from the board file, about 2 minutes
 ```
 
-Needs ngspice, Python 3, numpy, scipy and matplotlib.
+Needs ngspice, Python 3, numpy, scipy and matplotlib. The layout simulations also need KiCad 10, shapely and gcc. The printed results are in `sim/results`.
 
 ## Not proven yet
 

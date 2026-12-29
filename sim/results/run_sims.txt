@@ -1,0 +1,51 @@
+PASS  Worst output ripple (28 -> 3.3 V): 0.3307 % p-p (limit <= 1)
+PASS  Inductor ripple against the formula, worst point: 5.338 % (limit +/-10)
+PASS  Input electrolytic ripple current, rated or half ESR (28 -> 6.0 V): 0.2901 A rms (limit <= 0.45)
+INFO  worst input ripple 0.46 V p-p; output error open loop 1.8 %
+INFO  MOSFET model gate charge 15.5 nC at 4.5 V, 31.2 nC at 10 V; datasheet typical 15.2 and 31.5
+PASS  MOSFET spike, 4-layer loop 1.5 nH, 8.2 ohm gate, snubber: 40.06 V (limit <= 48)
+INFO  loop 1.5 nH, gate 0.0 ohm, no snubber: low FET 81.2 V, high FET 37.1 V, low gate kick 2.03 V, high FET loss 0.51 W
+INFO  loop 1.5 nH, gate 0.0 ohm, snubber: low FET 54.6 V, high FET 33.4 V, low gate kick 1.70 V, high FET loss 0.53 W
+INFO  loop 1.5 nH, gate 8.2 ohm, no snubber: low FET 59.4 V, high FET 34.4 V, low gate kick 1.91 V, high FET loss 1.21 W
+INFO  loop 1.5 nH, gate 8.2 ohm, snubber: low FET 40.1 V, high FET 31.7 V, low gate kick 1.60 V, high FET loss 1.09 W
+INFO  loop 4.77 nH, gate 0.0 ohm, no snubber: low FET 91.2 V, high FET 45.6 V, low gate kick 2.11 V, high FET loss 0.40 W
+INFO  loop 4.77 nH, gate 0.0 ohm, snubber: low FET 47.5 V, high FET 38.5 V, low gate kick 1.63 V, high FET loss 0.38 W
+INFO  loop 4.77 nH, gate 8.2 ohm, no snubber: low FET 77.3 V, high FET 39.6 V, low gate kick 1.93 V, high FET loss 1.12 W
+INFO  loop 4.77 nH, gate 8.2 ohm, snubber: low FET 43.0 V, high FET 34.2 V, low gate kick 1.47 V, high FET loss 0.90 W
+PASS  Same, worst of 16 cases with other estimates (1.5 nH, all the bad ones at once): 47.19 V (limit <= 48)
+INFO  high FET loss over those cases: as estimated 1.5 nH 1.09 W, half the recovery charge 1.5 nH 1.04 W, 30 % less output capacitance 1.5 nH 1.08 W, 50 % more package inductance 1.5 nH 1.13 W, less wiring damping 1.5 nH 1.09 W, lowest gate threshold 1.5 nH 1.31 W, highest gate threshold 1.5 nH 1.10 W, all the bad ones at once 1.5 nH 1.37 W, as estimated 3.0 nH 0.98 W, half the recovery charge 3.0 nH 0.95 W, 30 % less output capacitance 3.0 nH 0.98 W, 50 % more package inductance 3.0 nH 1.03 W, less wiring damping 3.0 nH 0.98 W, lowest gate threshold 3.0 nH 1.20 W, highest gate threshold 3.0 nH 1.00 W, all the bad ones at once 3.0 nH 1.28 W
+INFO  short from 5.0 V, powder core (Bourns): peak 22.2 A, before the short 12.6 A
+INFO  short from 12.0 V, powder core (Bourns): peak 21.1 A, before the short 8.9 A
+INFO  short from 5.0 V, ferrite core (Wurth): peak 32.6 A, before the short 12.6 A
+INFO  short from 12.0 V, ferrite core (Wurth): peak 30.1 A, before the short 8.8 A
+PASS  Peak current into a shorted output, 28 V in, 80 % duty, inductor -20 %: 22.17 A (limit <= 25)
+PASS  Highest normal peak current, load steps and 20 % low parts: 14.4 A (limit < 14.9, the lowest trip level)
+INFO  plug-in at 28 V, worst of 5 cables, TVS none, electrolytic fitted: 34.4 V at the 8 V regulator, 44.5 V at the bridge, 230 A
+INFO  plug-in at 28 V, worst of 1 cables, TVS none, electrolytic missing: 46.0 V at the 8 V regulator, 56.3 V at the bridge, 95 A
+INFO  plug-in at 28 V, worst of 5 cables, TVS SMBJ28A, electrolytic fitted: 33.7 V at the 8 V regulator, 42.7 V at the bridge, 230 A
+INFO  plug-in at 28 V, worst of 1 cables, TVS SMBJ28A, electrolytic missing: 42.3 V at the 8 V regulator, 50.3 V at the bridge, 95 A
+INFO  plug-in at 28 V, worst of 5 cables, TVS SMCJ28A, electrolytic fitted: 33.1 V at the 8 V regulator, 41.0 V at the bridge, 230 A
+INFO  plug-in at 28 V, worst of 1 cables, TVS SMCJ28A, electrolytic missing: 39.6 V at the 8 V regulator, 45.6 V at the bridge, 95 A
+PASS  Plug-in peak at the 8 V supply chip, worst cable: 33.71 V (limit <= 40)
+PASS  Plug-in peak at the bridge, worst cable: 42.73 V (limit <= 48)
+PASS  Plug-in surge, share of the fuse's melting I2t: 8.487 % (limit <= 25)
+INFO  fast 12 -> 3.3 V change at no load returns 88 mJ to the input: up to 39 V if the supply cannot absorb it
+PASS  Input filter impedance against the converter's input resistance: 19.08 % (limit <= 33)
+PASS  Crossover 24 -> 5 V, ngspice: 4199 Hz (limit within 5 % of Python (4199))
+PASS  Phase margin 24 -> 5 V, ngspice: 70.09 deg (limit >= 50)
+PASS  Gain margin 24 -> 5 V, ngspice: 17.04 dB (limit >= 10)
+PASS  Crossover, sine sweep on the switching model: 4223 Hz (limit within 5 % of Python)
+PASS  Phase margin, sine sweep on the switching model: 70.2 deg (limit within 5 deg of Python (70))
+PASS  Worst phase margin over 1944 tolerance cases, 3 % gain error, ADC filter: 52.74 deg (limit >= 45)
+PASS  Worst gain margin over 1944 tolerance cases, 3 % gain error, ADC filter: 10.26 dB (limit >= 10)
+PASS  Worst half-to-full load step (24 -> 3.3 V): 3.845 % (limit <= 5)
+PASS  Worst full-to-half load step (28 -> 3.3 V): 3.209 % (limit <= 5)
+INFO  1 % to full load step, outside the spec: 6.7 % (24 -> 3.3 V)
+PASS  Worst settling to 1 % (18 -> 3.3 V): 224 us (limit <= 500)
+PASS  Load step 24 -> 5 V, ngspice against switching model: 110.3 mV (limit within 15 % of 122)
+PASS  Input step 18 -> 28 V, worst output: 1.922 % (limit <= 3)
+PASS  Overshoot after a 3.3 -> 12 V ramp in 10 ms: -0.05106 % (limit <= 2)
+PASS  Worst DC error of the true average, ideal dividers and reference: 0.2829 % (limit <= 1)
+INFO  output wander at 1.5 LSB ADC noise: HRTIM 1.86, ordinary timer 2.14 mV rms
+
+25/25 passed

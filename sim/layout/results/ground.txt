@@ -1,0 +1,3 @@
+  hot loop                           loop  0.703 nH; between the cable grounds    -2.29 pH (plane -2.72, along in/out cable -0.55/-0.11); into input pair   -1.63 pH; into output pair    0.41 pH
+  hot loop, MOSFET leads 0.6 mm up   loop  0.655 nH; between the cable grounds    -5.75 pH (plane -7.04, along in/out cable -1.63/-0.34); into input pair   -3.83 pH; into output pair    0.98 pH
+  output loop                        loop  3.701 nH; between the cable grounds  -302.85 pH (plane -345.49, along in/out cable -19.97/22.67); into input pair   -3.12 pH; into output pair  -26.44 pH
