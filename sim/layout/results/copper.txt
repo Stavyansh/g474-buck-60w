@@ -1,0 +1,14 @@
+  J1 to fuse                  0.444 mohm   busiest vias carry ['0% at 6.0,30.4', '0% at 6.0,30.4']
+  fuse to L1                  1.172 mohm   busiest vias carry ['20% at 8.0,21.6', '20% at 8.0,21.6']
+  L1 to Q1                    1.693 mohm   busiest vias carry ['27% at 10.1,27.6', '17% at 10.1,28.7']
+  Q1 to L2                    0.256 mohm   busiest vias carry []
+  Q2 to L2                    0.136 mohm   busiest vias carry []
+  L2 to shunt                 0.192 mohm   busiest vias carry ['0% at 47.3,30.2', '0% at 47.3,30.2']
+  shunt to J2                 0.607 mohm   busiest vias carry ['9% at 53.0,32.0', '9% at 53.0,32.0']
+  ground J2 to Q2             0.609 mohm   busiest vias carry ['14% at 24.6,24.1', '14% at 25.7,24.1']
+  ground J2 to input caps     0.402 mohm   busiest vias carry ['6% at 31.9,41.7', '6% at 30.5,41.7']
+  ground J1 to input caps     0.287 mohm   busiest vias carry ['7% at 18.5,41.7', '6% at 19.9,41.7']
+  24->5 V 10 A: copper loss 209 mW at 80 C
+  28->5 V 10 A: copper loss 204 mW at 80 C
+  24->12 V 5 A: copper loss 74 mW at 80 C
+  18->12 V 5 A: copper loss 96 mW at 80 C

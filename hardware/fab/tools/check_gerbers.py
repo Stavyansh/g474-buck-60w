@@ -10,7 +10,7 @@ from gerbonara import GerberFile
 Image.MAX_IMAGE_PIXELS=None
 G=Path(sys.argv[1]); X0,Y0,X1,Y1=99.9,-118.1,190.1,-59.9; R=50   # 0.02 mm per pixel
 def layer(n):
-    f=GerberFile.open(G/f'g474-buck-60w-{n}.gbr')
+    f=GerberFile.open(G/f'g474-buck-60w-mini-{n}.gbr')
     svg=str(f.to_svg(fg='black',bg='white',force_bounds=((X0,Y0),(X1,Y1)),arg_unit='mm'))
     png=cairosvg.svg2png(bytestring=svg.encode(),output_width=round((X1-X0)*R),output_height=round((Y1-Y0)*R),background_color='white')
     a=np.array(Image.open(io.BytesIO(png)).convert('L'))<100
@@ -40,7 +40,7 @@ if __name__=='__main__':
         if r==0: v=L[i][0][yy,xx]; return {v+off[i]} if v else set()
         t=np.linspace(0,2*np.pi,48,endpoint=False); vs=L[i][0][(yy+r*R*np.sin(t)).round().astype(int),(xx+r*R*np.cos(t)).round().astype(int)]
         return {v+off[i] for v in set(vs.tolist()) if v}
-    pth=holes(G/'g474-buck-60w-PTH.drl')
+    pth=holes(G/'g474-buck-60w-mini-PTH.drl')
     for x,y,d in pth:
         s=set()
         for i in range(4): s|=at(i,x,y,d/2-0.03)      # copper touching the wall of the hole

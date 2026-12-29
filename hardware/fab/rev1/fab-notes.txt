@@ -1,17 +1,18 @@
-g474-buck-60w, revision 1 - notes for the board maker
+g474-buck-60w-mini, revision 1 - notes for the board maker
 
-Size             90 x 58 mm, 4 layers, 1.6 mm FR-4
+Size             62 x 46 mm, 4 layers, 1.6 mm FR-4
 Copper           35 um (1 oz) on all four layers. Not less on the inner layers: they carry current.
 Stack            F.Cu / 0.12 mm prepreg / In1.Cu / 1.165 mm core / In2.Cu / 0.12 mm prepreg / B.Cu
                  The 0.12 mm between F.Cu and In1.Cu matters. Please ask before changing it.
 Layer order      F.Cu, In1.Cu, In2.Cu, B.Cu (top to bottom)
 Smallest         track 0.153 mm, gap 0.153 mm, drill 0.35 mm, ring 0.153 mm, hole to copper 0.306 mm
 Vias             covered with solder mask on both sides
-Finish           ENIG preferred (0.5 mm pitch parts); lead-free HASL is acceptable
+Finish           ENIG preferred (0.5 mm pitch parts, both sides soldered); lead-free HASL is acceptable
 Solder mask      any colour, both sides. Silkscreen on both sides
+Edges            single boards or routed tabs. NO V-cut: parts sit as close as 0.15 mm to the edge
 Impedance        not controlled
 Test             electrical test of every board, please
-Stencil          top side only, from F_Paste. 0.12 mm (0.10 mm also works)
+Stencil          TWO: top from F_Paste, bottom from B_Paste. 0.12 mm (0.10 mm also works)
 
-Files: *_Cu, *_Mask, *_Silkscreen, F_Paste, Edge_Cuts (.gbr, Gerber X2), PTH.drl and NPTH.drl (Excellon, mm),
-*-drl_map.gbr (drill drawings only), positions-top.csv (assembly), order-list.csv (parts).
+Files: *_Cu, *_Mask, *_Silkscreen, F_Paste, B_Paste, Edge_Cuts (.gbr, Gerber X2), PTH.drl and NPTH.drl (Excellon, mm),
+*-drl_map.gbr (drill drawings only), positions-top.csv and positions-bottom.csv (assembly), order-list.csv (parts).

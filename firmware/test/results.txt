@@ -1,0 +1,120 @@
+python3 test/test_firmware.py
+PASS  design_params.h matches sim/design.py
+PASS  compensator equals the designed filter: off by 0.204 of 21760 counts at most
+PASS  duty stays inside its limits for any ADC codes: 652 to 17408
+PASS  starting duty matches the output voltage: off by 0.0003 at most
+PASS  starting duty with nothing connected
+PASS  load step 5 to 10 A and back at 3.3 V: -3.5 % +3.6 %
+PASS  input step 18 to 28 V at 12 V out: 1.5 %
+PASS  12 V to 3.3 V, no load, supply cannot take energy back: ON, input peaks at 28.0 V, -3.4 A lowest
+PASS  start with 10 V already on the output, set to 5 V: ON, -3.4 A lowest, input 24.0 V
+PASS  start with 4 V already on the output, set to 5 V: never below 3.97 V
+PASS  short circuit at 3.3 V from 28 V: 20.0 A peak, overcurrent
+PASS  short circuit at 12.0 V from 24 V: 18.9 A peak, overcurrent
+PASS  short circuit at 12.0 V from 28 V: 19.5 A peak, overcurrent
+PASS  stays off after a fault until 'off'
+PASS  starts again after 'off': ON
+PASS  start into a short: 16.1 A peak, overcurrent
+PASS  10 A is allowed: ON
+PASS  current reading at 10 A: 10.12 A
+PASS  11.8 A is stopped after 50 ms: overload
+PASS  60 W limit at 12 V: 5 A allowed, 6.2 A stopped: overload
+PASS  refuses to start at 0 V in: refused: input-out-of-range
+PASS  refuses to start at 16 V in: refused: input-out-of-range
+PASS  refuses to start at 31 V in: refused: input-out-of-range
+PASS  input dips to 14 V while running: input-out-of-range
+PASS  input rises to 33 V while running: input-out-of-range
+PASS  input unplugged while running: input-out-of-range
+PASS  refuses to start: temperature sensor open: refused: sensor-implausible
+PASS  refuses to start: temperature sensor shorted: refused: sensor-implausible
+PASS  refuses to start: too hot: refused: too-hot
+PASS  refuses to start: current amplifier dead (0 V): refused: sensor-implausible
+PASS  refuses to start: current amplifier stuck high: refused: sensor-implausible
+PASS  refuses to start: reference 14 % high: refused: sensor-implausible 2.9V-reference-wrong
+PASS  refuses to start: reference missing: refused: overcurrent input-out-of-range sensor-implausible 2.9V-reference-wrong
+PASS  over-temperature: stops, waits until below 80 C: too-hot; refused: too-hot
+PASS  temperature reading, 0 to 110 C: errors [0, 1, 1, 1, 1] C
+PASS  temperature reading with the 3.3 V rail 5 % low: errors [1, 1, 1] C
+PASS  ADC stops while running: adc-not-ready
+PASS  output reading lost at 12 V: output peaks at 12.1 V, overcurrent
+PASS  output reading lost at 3.3 V: output peaks at 3.5 V, overcurrent
+PASS  start with no output reading at all: output peaks at 6.2 V, output-not-following
+PASS  output reading jumps high: overvoltage
+PASS  output pushed up from outside: stops at 12.7 V, overvoltage input-out-of-range
+PASS  two-point calibration removes a 0.8 % divider error: 3.3 V: -1.41 % before, +0.02 % after; 12 V -0.00 %
+PASS  calibration is saved only while off, and loaded at power-up
+PASS  a wrong meter reading is refused: refused
+PASS  fixed duty only in bench mode
+PASS  gate signals can be tested without input power: OPEN-LOOP
+PASS  plugging in power during that test stops it: overcurrent, 7.1 A
+PASS  fixed 25 % duty from 12 V, 2.5 A: 2.89 V, 3.8 A peak
+PASS  bench current limit: overload
+PASS  closed loop at 12 V in, bench mode: ON
+PASS  bad numbers change nothing
+PASS  a line that is too long is dropped
+PASS  a line with lost characters is dropped
+PASS  3000 random command lines, then it still works: ON
+PASS  the log shows the last 256 steps before a short: 256 rows, current up to 16.5 A
+PASS  info shows the last shutdown
+PASS  fault LED blinks once per pause for overcurrent: 2 blinks in 3.2 s
+PASS  3 s at 10 A with noisy ADC readings: no false trip: ON
+PASS  the ADC reads the right pins in the right order
+PASS  output voltage is held where the loop design assumes it: 0.898 of the period
+PASS  current is held at the same moment: 0 ns apart
+PASS  conversion ends before the high side switches on again: 115 ns to spare
+PASS  sampling starts after the longest on-time
+PASS  both triggers fall on the same ADC clock edge
+PASS  overvoltage limit at 5.0 V: 6.50 V
+PASS  overvoltage limit at 3.3 V: 4.46 V
+PASS  overvoltage limit at 12.0 V: 13.90 V
+PASS  overcurrent limit follows the measured zero: 16.00 A
+PASS  overcurrent limit in bench mode: 5.99 A
+PASS  the zero is learned again after every stop: limit 15.99 to 16.00 A
+PASS  gate driver gets time to wake up before the PWM starts: 2.0 ms
+PASS  'off' also switches the gate driver off
+PASS  overload: stopped, driver off: overload
+PASS  overload: the log shows the running supply: 256 rows, duty 211 permille
+PASS  temperature sensor comes off: stopped, driver off: sensor-implausible
+PASS  temperature sensor comes off: the log shows the running supply: 256 rows, duty 203 permille
+PASS  too hot: stopped, driver off: too-hot
+PASS  too hot: the log shows the running supply: 256 rows, duty 206 permille
+PASS  outputs stopped without a reason: output-not-following
+PASS  'on' straight after 'off' is refused, and works 0.1 s later
+PASS  12 V asked from 9.5 V: gives up: output-not-following
+PASS  refuses to start while the overvoltage comparator is on: refused: overvoltage
+PASS  a flood of commands does not disturb the output: ON, 0 characters lost
+PASS  'off' works during a log: after 1 ms
+PASS  a fault during a log is announced and recorded: 18.8 A
+PASS  the log ends at the shutdown, not later: last rows [4546, 6160, 18770] mA
+PASS  too much input at once: damaged lines are dropped, none is run: 81 dropped, 98 answered
+PASS  every reply fits the space kept free for it: 728 of 1500
+PASS  main loop held up for 3 ms, five times: ON
+PASS  main loop held up for 10 ms, five times: ON
+PASS  main loop held up for 40 ms, five times: ON
+PASS  held up for 40 ms during soft start: ON
+PASS  soft start 18 V to 3.3 V, no load: ON, 3.299 V, peak +0.5 %, 1.7 A
+PASS  soft start 18 V to 3.3 V, full load: ON, 3.298 V, peak +0.4 %, 11.8 A
+PASS  soft start 18 V to 5.0 V, no load: ON, 4.997 V, peak +0.4 %, 2.1 A
+PASS  soft start 18 V to 5.0 V, full load: ON, 4.998 V, peak +0.3 %, 12.1 A
+PASS  soft start 18 V to 6.0 V, no load: ON, 5.997 V, peak +0.3 %, 2.3 A
+PASS  soft start 18 V to 6.0 V, full load: ON, 5.997 V, peak +0.3 %, 12.3 A
+PASS  soft start 18 V to 12.0 V, no load: ON, 11.993 V, peak +0.1 %, 2.6 A
+PASS  soft start 18 V to 12.0 V, full load: ON, 11.994 V, peak +0.1 %, 7.6 A
+PASS  soft start 24 V to 3.3 V, no load: ON, 3.299 V, peak +0.5 %, 2.2 A
+PASS  soft start 24 V to 3.3 V, full load: ON, 3.299 V, peak +0.5 %, 11.9 A
+PASS  soft start 24 V to 5.0 V, no load: ON, 4.997 V, peak +0.4 %, 2.2 A
+PASS  soft start 24 V to 5.0 V, full load: ON, 4.998 V, peak +0.4 %, 12.3 A
+PASS  soft start 24 V to 6.0 V, no load: ON, 5.997 V, peak +0.3 %, 2.5 A
+PASS  soft start 24 V to 6.0 V, full load: ON, 5.996 V, peak +0.3 %, 12.6 A
+PASS  soft start 24 V to 12.0 V, no load: ON, 11.992 V, peak +0.2 %, 3.2 A
+PASS  soft start 24 V to 12.0 V, full load: ON, 11.992 V, peak +0.2 %, 8.3 A
+PASS  soft start 28 V to 3.3 V, no load: ON, 3.299 V, peak +0.5 %, 2.4 A
+PASS  soft start 28 V to 3.3 V, full load: ON, 3.299 V, peak +0.5 %, 11.9 A
+PASS  soft start 28 V to 5.0 V, no load: ON, 4.997 V, peak +0.4 %, 2.5 A
+PASS  soft start 28 V to 5.0 V, full load: ON, 4.997 V, peak +0.4 %, 12.4 A
+PASS  soft start 28 V to 6.0 V, no load: ON, 5.996 V, peak +0.3 %, 2.7 A
+PASS  soft start 28 V to 6.0 V, full load: ON, 5.996 V, peak +0.3 %, 12.6 A
+PASS  soft start 28 V to 12.0 V, no load: ON, 11.992 V, peak +0.2 %, 3.6 A
+PASS  soft start 28 V to 12.0 V, full load: ON, 11.992 V, peak +0.2 %, 8.6 A
+
+117/117 passed

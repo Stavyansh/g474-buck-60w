@@ -1,0 +1,17 @@
+  switch node copper 92 mm2
+  edge of switch node to: {'J1': 11.4, 'J2': 16.3, 'J3': 24.2, 'J4': 19.1, 'U6': 10.5, 'U2': 16.1, 'Y1': 20.3, 'C14': 18.4}
+  ISNS           31.5 mm, 3 vias, gap to switch node: same layer 24.1, other layers (seen from above) 11.2
+  ISNS_REF       23.5 mm, 0 vias, gap to switch node: same layer -, other layers (seen from above) 13.5
+  ISENSE          3.8 mm, 0 vias, gap to switch node: same layer -, other layers (seen from above) 9.1
+  TEMP           73.7 mm, 5 vias, gap to switch node: same layer 4.5, other layers (seen from above) 3.4
+  VOUT_SNS        6.4 mm, 0 vias, gap to switch node: same layer -, other layers (seen from above) 14.0
+  VIN_SNS        37.4 mm, 2 vias, gap to switch node: same layer -, other layers (seen from above) 12.1
+  +3V3A          39.7 mm, 3 vias, gap to switch node: same layer -, other layers (seen from above) 3.9
+  OSC_IN          6.9 mm, 0 vias, gap to switch node: same layer -, other layers (seen from above) 15.9
+  OSC_OUT         8.5 mm, 0 vias, gap to switch node: same layer -, other layers (seen from above) 15.6
+  PWM_H          40.1 mm, 3 vias, gap to switch node: same layer 2.4, other layers (seen from above) 2.8
+  PWM_L          68.1 mm, 5 vias, gap to switch node: same layer 2.6, other layers (seen from above) 4.0
+  DRV_EN         40.1 mm, 4 vias, gap to switch node: same layer 2.4, other layers (seen from above) 3.7
+  GATE_L         11.5 mm, 0 vias, gap to switch node: same layer 1.0, other layers (seen from above) -
+  Net-(Q1-G)      3.9 mm, 0 vias, gap to switch node: same layer 0.5, other layers (seen from above) -
+  ground plane fill 88 % of 2857 mm2, pieces 1 | vias 289

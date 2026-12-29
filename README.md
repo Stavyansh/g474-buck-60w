@@ -1,115 +1,72 @@
-# g474-buck-60w
+# g474-buck-60w-mini
 
-Adjustable 60 W buck converter on a 4-layer PCB, controlled by an STM32G474.
-**Rev 1 is ready to order. It has not been built or measured.** Every result below is simulated or calculated. The firmware builds and passes its tests on a PC, but has never run on the board.
+The same circuit as [the larger board on the `main` branch](https://github.com/Stavyansh/g474-buck-60w/tree/main) on a board 45 % smaller: **62 x 46 mm instead of 90 x 58 mm**.
+**Not built or measured.** Everything below is simulated or calculated.
 
-| Item | Target |
+Same schematic, same 104 parts, same test points, headers and buttons, same firmware. Only the layout is new.
+
+| | g474-buck-60w | mini |
+|---|---|---|
+| Size | 90 x 58 mm | 62 x 46 mm |
+| Parts | all on top | power parts on top, controller and supplies on the back |
+| Current, no cooling | about 7.5 A | about 5 A |
+| Current, 25 x 25 mm heatsink | 10 A | about 8 A |
+| Efficiency, 24 V to 5 V at 10 A | 89.7 % | about 89.5 % |
+| Current, heatsink and fan | 10 A | 10 A |
+
+Currents are from a heat model at 28 V in, 5 V out and a 30 C room, up to the point where the firmware's 95 C trip acts. They have no margin and no measurement behind them. The 60 W limit still applies: at 12 V out that is 5 A.
+
+![Top in 3D](hardware/board-3d.png)
+![Back in 3D](hardware/board-3d-back.png)
+
+[Top view](hardware/board.png) · [Back view](hardware/board-back.png) · [Schematic](hardware/schematic.pdf)
+
+*KiCad renders. The MOSFETs, driver, inductors, shunt and terminals use the closest bodies in KiCad's library, scaled to size, so the real parts look a little different.*
+
+## What was kept
+
+| | g474-buck-60w | mini |
+|---|---|---|
+| Ground layer under the parts | unbroken, no tracks | unbroken, no tracks |
+| Switching loop, board copper | 0.57 nH | 0.57 nH |
+| Snubber path | 1.2-1.7 nH | 1.2-1.7 nH |
+| Current-sense pair | 4.7 mm each | 2.5 mm each |
+
+Inductances are hand formulas from the layout.
+
+## Checks
+
+- Design rules, electrical rules and schematic match: 0 errors, 0 warnings, 0 unrouted
+- Connections rebuilt from exported Gerber and drill files: 391 pins, no shorts, no opens
+- Simulations: 25 of 25 pass. Firmware: 117 of 117 PC tests pass. Both are the originals, because the circuit and the loop inductance did not change. Outputs are in `sim/results` and `firmware/test/results.txt`; the compiled program is in `firmware/release`
+
+## Layout simulations
+
+`sim/layout/run_all.sh` analyses the board file itself. Results are in `sim/layout/results`. They are models, not measurements.
+
+| | This board |
 |---|---|
-| Input | 18-28 V (24 V nominal) |
-| Output | 3.3-12 V, set in firmware |
-| Current | up to 10 A, capped at 60 W |
-| Switching | 250 kHz, one phase, synchronous |
+| Noise on the input cable, 28 V to 5 V at 10 A | 85 dBuV at 250 kHz |
+| Cable current at 30 MHz, same load | 1.4 uA |
+| Copper loss, 24 V to 5 V at 10 A | 0.21 W |
+| Current before the 95 C trip, 28 V to 5 V, 30 C room: no cooling / 25 mm heatsink / fan | 5.2 / 8.1 / 10 A |
 
-## Schematic
+The noise on the input cable is about 34 dB above the CISPR 32 class B average limit, which applies to mains ports. The small, damped input filter causes it. For quiet supplies, add a filter in the input cable.
+Not modelled: stray field of the inductors, the 8 V supply, USB and debug cables.
 
-KiCad 10 project: `hardware/g474-buck-60w.kicad_pro`. Four pages, 104 parts: overview, power stage, supplies and USB, controller. The electrical rules check is clean. [All pages as PDF](hardware/schematic.pdf)
+Against the larger board, the noise on the cables is the same or slightly lower.
 
-![Power stage schematic](hardware/power-stage.png)
+## Before building it
 
-## Board
+- Both sides carry parts, so it needs two stencils and two reflow passes. Solder the back first: its parts are light
+- Fit the heatsink on the marked square on the back with an **insulating** pad. The holes there carry up to 28 V under the solder mask
+- Use standoffs taller than the heatsink and the parts on the back
+- Capacitors and terminals sit within 1 mm of the edge: order single boards or routed tabs, not V-cut panels
+- Six small parts on the back have no printed name (C33, C34, C35, C44, C45, C46): see `hardware/assembly-bottom.pdf`
+- Order files are in `hardware/fab/rev1`. `hardware/fab/make.sh` makes them again after a layout change
 
-![Board render](hardware/board.png)
-
-*KiCad render. The MOSFETs, driver, inductors, shunt and terminals appear as bare pads because they have no 3D model attached.*
-
-90 x 58 mm, 4 layers, 1 oz copper, all parts on top. The design rules check is clean and nothing is unrouted. The connections were also rebuilt from the finished Gerber and drill files and match the schematic.
-
-| Layer | Used for |
-|---|---|
-| Top | parts, power copper, switching loop, current-sense pair |
-| Inner 1 | unbroken ground, no tracks |
-| Inner 2 | 3.3 V, input and output power copper |
-| Bottom | ground, slow signals |
-
-The ground layer is 0.12 mm under the switching loop, so the loop's board copper adds only about 0.6 nH (hand formula).
-
-**Why 4 layers:** heat. In a thermal model, the high-side MOSFET's pad runs 105 °C above the air on this board and 151 °C above it without the inner layers (10 A, still air, 2.2 W in the MOSFET). 10 A needs a heatsink or a fan.
-
-**Heatsink:** it goes on the back, on the marked square under the MOSFETs. Two ways to fit one, neither of which needs a change to the board:
-
-| Cooling | Q1 above the air at 10 A (heat model, not measured) |
-|---|---|
-| none | 105 °C |
-| stick-on, 23 x 23 x 18 mm with thermal tape (ABL BGA-STD-045), taken 30 % worse than its rating | 78 °C |
-| aluminium plate the size of the board on the four M3 holes, with a soft thermal pad on the square | 80 °C |
-| the same with a plate of about 120 x 100 mm | 62 °C |
-
-### Made for debugging
-
-- 14 labelled test points, four of them ground
-- Header J5: serial console, a timing pin, and two analog outputs that show output voltage, current, error, duty or reference live
-- Header J4: programming and trace. USB, or the serial port on J5, can also program the chip
-- On USB power alone the chip runs and the gate signals can be checked, with no power in the MOSFETs
-- Wiring notes printed on the back
-
-## Simulated results
-
-![Stage 2 results](sim/results/stage2.png)
-
-| Check | Limit | Worst result | Source |
-|---|---|---|---|
-| Output ripple | 1 % p-p | 0.33 % | ngspice, switching |
-| Load step, half to full | 5 % | 3.9 % | switching model with the integer controller |
-| Input step, 18 to 28 V | 3 % | 1.9 % | same |
-| Phase / gain margin, 1944 tolerance cases | 45 deg / 10 dB | 52.7 deg / 10.3 dB | Python, averaged; nominal case matches ngspice |
-| MOSFET voltage, 28 V in, 10 A | 48 V (80 % of rating) | 47.2 V | ngspice, approximate MOSFET model |
-| Current into a shorted output | 25 A | 22.2 A | ngspice |
-| Bridge voltage when plugging in 28 V | 48 V | 42.7 V | ngspice, five cable types |
-
-Limits are in `sim/design.py` (`SPEC`). They were set before the first run, except the input-filter and plug-in bridge limits, which were added with the parts they check.
-
-**Known weak points:** the MOSFET model is built from datasheet numbers, not supplied by the maker, and wiring inductances are hand calculations from the layout. The heat model has no measurement behind it. Gain margin and overcurrent trip (14.4 A normal peak, 14.9 A lowest trip) pass with little to spare.
-
-**Output accuracy (calculated):** about 0.8 % likely at 3.3 V with one calibration per board, 1.6 % if every part is at its datasheet limit.
-
-## Firmware
-
-C, no operating system, in `firmware/`. The control loop runs every 8 us in an interrupt. Everything that makes decisions (`control.c`, `supply.c`, `console.c`) also builds on a PC; only `hw.c` touches the chip.
-
-- Soft start, also into an already charged output; slow ramp down, so energy pushed back cannot raise the input too far
-- Hardware trips for overcurrent and overvoltage that do not need the processor
-- Software trips for input range, temperature, overload, bad sensors, wrong reference and a broken feedback path
-- Serial console at 115200 baud (`help` lists the commands), bench mode with low limits, two-point calibration, and a record of the last 2 ms before a fault
-
-```
-cd firmware
-make          # needs arm-none-eabi-gcc
-make test     # 117 checks of the same code against a simulated power stage, under a minute
-```
-
-The tests were checked too: 28 bugs were put into the firmware on purpose, one at a time, and the tests caught every one. `hw.c` does not run on the PC, so it has only been reviewed.
-
-## Order files
-
-`hardware/fab/make.sh` writes everything into `hardware/fab/rev1/`: Gerbers, drill files, placement, order list and notes for the board maker.
-
-## Run the simulations
-
-```
-python3 sim/run_sims.py       # all simulations and checks, about 10 s
-python3 sim/power_budget.py   # loss estimate, hand formulas
-python3 sim/accuracy.py       # output-voltage and current-trip error, from datasheet limits
-```
-
-Needs ngspice, Python 3, numpy, scipy and matplotlib.
-
-## Not proven yet
-
-Nothing has been measured. The first board has to show the real heat at 10 A, the spike at the switch node, control-loop stability, output accuracy and the timing inside the chip.
+If the circuit of g474-buck-60w changes, this board needs the same change.
 
 ## Credits and licence
 
-My own work here is under the MIT licence (`LICENSE`).
-
-- The controller model, simulation method and parts of the firmware are adapted from my earlier project g474-digital-buck.
-- `firmware/drivers`: ST's low-layer drivers and start-up code from STM32CubeG4 (BSD-3-Clause) and Arm CMSIS headers (Apache-2.0). Licence files are included.
+MIT (`LICENSE`). Third-party firmware files in `firmware/drivers` keep their own licences, included there.
